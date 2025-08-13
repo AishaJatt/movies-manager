@@ -1,0 +1,30 @@
+## Install MongoDB
+
+docker run -d \
+  --name movies-mongo-db \
+  -p 27017:27017 \
+  -v mongodata:/data/db \
+  mongo
+
+
+# install pymongo
+
+virtualenv venv
+source venv/bin/activate
+pip3 install pymongo
+
+# Load movies into MongoDB
+python3 mongo.py
+
+
+# View Movies in MongoDB
+docker exec -it movies-mongo-db mongosh
+show dbs                         // List all databases
+use admin_db                   // Switch to your database
+show collections                 // List all collections
+db.movies.find().pretty() // View documents nicely
+db.profiles.find().pretty()
+
+
+
+
